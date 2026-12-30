@@ -1,32 +1,24 @@
-# React + TypeScript + Vite
+# Mini-boutique React (Atelier 2)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Application de mini-boutique développée avec **React**, **TypeScript** et **Vite**.
 
-Currently, two official plugins are available:
+## Fonctionnalités
+- Affichage du catalogue de produits avec gestion des stocks (« Épuisé ») et formatage des prix en F CFA.
+- Recherche en temps réel par nom de produit et filtrage par catégorie.
+- Gestion complète du panier (ajout d'articles, suppression d'une ligne, compteur global dans l'en-tête et calcul automatique du total).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Architecture des composants
+- `App.tsx` : gestion des états globaux (`panier`, `recherche`, `categorie`) et coordination des composants.
+- `Entete.tsx` : barre de navigation affichant le titre et le nombre total d'articles dans le panier.
+- `BarreFiltres.tsx` : champ de recherche et sélecteur de catégorie.
+- `Catalogue.tsx` : grille d'affichage des produits filtrés.
+- `CarteProduit.tsx` : carte individuelle d'un produit avec bouton d'ajout.
+- `Panier.tsx` : récapitulatif des articles sélectionnés, suppression et montant total.
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Installation et exécution
+```bash
+npm install      # Installer les dépendances
+npm run dev      # Lancer le serveur de développement
+npm run build    # Compiler l'application pour la production
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
